@@ -3,7 +3,12 @@
 import { motion } from "framer-motion";
 import { BookOpen, ExternalLink, Award } from "lucide-react";
 
-const pubs = [
+const pubs: { title: string; venue: string; doi?: string; type: string }[] = [
+  {
+    title: "Structural Risk Signals in Clinical Trial Design: A Meta-Framework for Protocol Fragility Detection",
+    venue: "Trials (BMC, Springer Nature), accepted 30 November 2026",
+    type: "Journal Article · In Press",
+  },
   {
     title: "Structural Thresholds and Nonlinear Acceleration in Clinical Trial Failure: A Generalised Additive Model and Change-Point Analysis of 134,724 Registered Trials (2016–2025)",
     venue: "Trials (BMC, Springer Nature), 2026",
@@ -58,7 +63,7 @@ export default function Publications() {
                   <span className="font-mono text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded border border-cyan-500/20">
                     {p.type}
                   </span>
-                  <a
+                  {p.doi && (<a
                     href={`https://doi.org/${p.doi}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -66,7 +71,7 @@ export default function Publications() {
                   >
                     DOI: {p.doi}
                     <ExternalLink size={12} />
-                  </a>
+                  </a>)}
                 </div>
               </div>
             </motion.div>
